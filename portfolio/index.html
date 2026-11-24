@@ -223,6 +223,12 @@ h1 span{color:var(--accent)}
 .work-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .work-head h3{font-size:20px;margin:0}
 .work p{margin:0;color:var(--muted);font-size:15px}
+.wallet-icon{display:block;width:72px;height:72px;border-radius:16px}
+.wallet-work{grid-column:1/-1}
+.wallet-shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));max-width:640px}
+.wallet-shots figure{margin:0;max-width:300px;width:100%;justify-self:center}
+.wallet-shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.wallet-shots figcaption{margin-top:6px;font-size:14px;color:var(--muted)}
 .tag{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 .tag.live{background:rgba(70,200,120,.14);color:#7BE0A2}
 .tag.wip{background:rgba(255,106,23,.16);color:var(--accent-soft)}
@@ -246,6 +252,8 @@ h1 span{white-space:nowrap}
   padding:26px;display:grid;gap:24px}
 @media(min-width:900px){.contact-card{grid-template-columns:1fr 1fr;align-items:center;padding:34px}}
 .name{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#kontakty .name{font-family:Onest,sans-serif;font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.contact-role{margin:2px 0 0;color:var(--muted);font-size:14px}
 .big-phone{display:block;font-family:Onest,sans-serif;font-weight:700;font-size:clamp(28px,4vw,42px);
   letter-spacing:-.03em;margin:10px 0 12px}
 .big-phone:hover{color:var(--accent)}
@@ -269,7 +277,7 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 .sticky-wa{bottom:calc(16px + env(safe-area-inset-bottom))}
 @media(max-width:340px){.logo img{width:128px}.hdr{gap:10px}.contact-btns .btn{padding-left:16px;padding-right:16px}}
 </style>
-<script>(function(){var v="20261117145403",busy=0;function chk(){if(busy)return;busy=1;try{fetch("/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===v)return;var k="gmm-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}var go=function(){var d=document.documentElement.style;d.transition="opacity .15s";d.opacity="0";setTimeout(function(){location.reload()},160)};fetch(location.href,{cache:"reload"}).then(go,go)})["catch"](function(){busy=0})}catch(e){busy=0}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});addEventListener("pageshow",function(e){if(e.persisted)chk()})})();</script></head>
+<script>(function(){var v="20261124204923",busy=0;function chk(){if(busy)return;busy=1;try{fetch("/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===v)return;var k="gmm-v-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}var go=function(){var d=document.documentElement.style;d.transition="opacity .15s";d.opacity="0";setTimeout(function(){location.reload()},160)};fetch(location.href,{cache:"reload"}).then(go,go)})["catch"](function(){busy=0})}catch(e){busy=0}}chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});addEventListener("pageshow",function(e){if(e.persisted)chk()})})();</script></head>
 <body>
 
 <div class="stage">
@@ -323,6 +331,27 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
           <img src="/img/habez-site-2.webp?v=20261021" alt="Сайт завода: страница товара с калькулятором" width="1100" height="1026" loading="lazy">
         </div>
       </article>
+      <article class="work wallet-work" id="wallet">
+        <img class="wallet-icon" src="/img/wallet-icon.png" alt="" width="512" height="512" loading="lazy">
+        <div class="work-head"><span class="tag live">Собственный проект</span><h3>GMM Digital Wallet</h3></div>
+        <p>Сделали для себя приложение, чтобы записывать расходы и доходы сразу, пока помнишь сумму. На iPhone можно сказать «600 рублей на обед» через голосовую команду, и запись появится в истории.</p>
+        <p>На главной видны расходы и доход за месяц, остаток по лимитам и ориентир на день. В истории можно найти запись по категории или слову из описания. Для долгов и накоплений есть отдельные разделы.</p>
+        <p>На скриншотах демонстрационные суммы и операции.</p>
+        <div class="wallet-shots">
+          <figure>
+            <a href="/img/wallet-demo-home.webp" aria-label="Открыть снимок главного экрана в полном размере">
+              <img src="/img/wallet-demo-home.webp" alt="Главная: доходы, расходы, дневной ориентир и лимиты" width="780" height="1800" loading="lazy">
+            </a>
+            <figcaption>Главная · расходы и бюджет</figcaption>
+          </figure>
+          <figure>
+            <a href="/img/wallet-demo-history.webp" aria-label="Открыть снимок истории в полном размере">
+              <img src="/img/wallet-demo-history.webp" alt="История: поиск и список демонстрационных покупок по дням" width="780" height="1800" loading="lazy">
+            </a>
+            <figcaption>История · записи по дням</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -368,6 +397,7 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
     <div class="contact-card">
       <div>
         <div class="name">Магомедсалам Гасанов</div>
+        <p class="contact-role">Руководитель GMM Digital</p>
         <a class="big-phone" href="tel:+79387777440">+7 938 777-74-40</a>
         <div class="city">Махачкала · WhatsApp и Telegram на этом номере</div>
         <div class="city hours-line">На связи с 9:00 до 21:00, каждый день, без выходных</div>
